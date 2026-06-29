@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Map - WebGIS Manokwari</title>
+
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+    <style>
+        #map {
+            height: 500px;
+            width: 100%;
+            border: 3px solid #23721c;
+            border-radius: 8px;
+        }
+    </style>
+  </head>
+  <body>
+
+    <!-- ===== NAVBAR ===== -->
+    <header>
+        <h2>WebGIS Manokwari</h2>
+        <nav>
+            <a href="index.html">Home</a> |
+            <a href="about.html">About</a> |
+            <a href="map.html">Map</a>
+        </nav>
+        <hr>
+    </header>
+
+    <!-- ===== MAIN ===== -->
+    <main>
+
+        <h1>Peta Interaktif Manokwari</h1>
+        
+        <!-- PETA -->
+        <div id="map"></div>
+
+          <p><i>Catatan: Peta interaktif OpenStreetMap area Kabupaten Manokwari</i></p>
+
+        <a href="https://www.google.com/maps/search/manokwari/@-0.9,134.1,10z" target="_blank">
+            <img src="https://cdn-icons-png.flaticon.com/128/2991/2991144.png" alt="Icon Google Maps" width="50">
+            Lihat di Google Maps
+        </a>
+
+    </main>
+
+    <!-- ===== FOOTER ===== -->
+    <footer>
+        <hr>
+        <p>&copy; 2026 Ester Marlina Mumu - MAPID Academy Bootcamp Batch 3</p>
+    </footer>
+
+    <!-- ===== LEAFET JS ===== -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <!-- ===== SCRIPT PETA SEDERHANA ===== -->
+    <script>
+         // Buat peta di koordinat Manokwari
+        var map = L.map('map').setView([-0.9, 134.1], 12);
+
+         // Base peta dari OpenStreetMap
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: 'OpenStreetMap'
+        }).addTo(map);
+
+    </script>
+
+  </body>
+</html>
